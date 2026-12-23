@@ -492,8 +492,8 @@ def route_to_func(
         A session object to use for requests. If None, a new session will be created for each request.
     error_handler : callable, optional
         A function to handle request errors. Should accept (response, exception) and return a value or raise.
-        Called with each response: returning the response (or None) goes on to ``egress``,
-        and any other value is returned as the call's result.
+        Called with each response: returning that same response object (or None) goes
+        on to ``egress``, and any other value is returned as the call's result.
     timeout : int, optional
         Request timeout in seconds.
     egress : callable, optional
@@ -1161,7 +1161,9 @@ def url_template_to_func(
     session : requests.Session, optional
         A session object to use for requests
     error_handler : callable, optional
-        A function to handle request errors
+        A function to handle request errors, taking (response, exception=None).
+        Returning that same response object (or None) goes on to ``egress``, and any
+        other value is returned as the call's result.
     timeout : int, optional
         Request timeout in seconds
     egress : callable, optional
