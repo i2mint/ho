@@ -59,24 +59,52 @@ Convert various input formats to a ju.oas.Route object, optionally modifying the
 > - tuple: (method, endpoint) or (method, endpoint, spec)
 
 method
+```rst
+str, optional
+```
+
 : HTTP method to use when route_spec is a string (default: “get”)
 
 description
+```rst
+str, optional
+```
+
 : Description to override or set for the endpoint
 
 param_types
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their types
 
 param_descriptions
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their descriptions
 
 param_defaults
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their default values
 
 response_schema
+```rst
+dict, optional
+```
+
 : Schema for the response
 
 openapi_template
+```rst
+dict, optional
+```
+
 : Custom OpenAPI template for string inputs
 
 ### Returns
@@ -85,7 +113,7 @@ openapi_template
 
 Create a minimal OpenAPI template with just the essential elements.
 
-### ho.base.route_to_func(route, base_url=None, , route_maker=None, method='get', session=None, error_handler=None, timeout=30, egress=None, custom_headers=None, name=None, description='', param_types=None, param_descriptions=None, param_defaults=None, response_schema=None, openapi_template=None)
+### ho.base.route_to_func(route, base_url=None, `*`, route_maker=None, method='get', session=None, error_handler=None, timeout=30, egress=None, custom_headers=None, name=None, description='', param_types=None, param_descriptions=None, param_defaults=None, response_schema=None, openapi_template=None)
 
 Generate a Python function from an OpenAPI route specification.
 
@@ -100,33 +128,71 @@ according to the route’s method and parameters.
 > - tuple: (method, endpoint) or (method, endpoint, spec)
 
 base_url
+```rst
+str, optional
+```
+
 : The base URL of the web service. If None, attempts to extract from the OpenAPI spec’s
   servers array. At least one of base_url or a server URL in the spec must be provided.
 
 route_maker
+```rst
+callable, optional
+```
+
 : A function to convert the route parameter to a ju.oas.Route object.
   If None, default_route_maker is used.
 
 method
+```rst
+str, optional
+```
+
 : HTTP method to use when route is a string template (default: “get”)
 
 session
+```rst
+requests.Session, optional
+```
+
 : A session object to use for requests. If None, a new session will be created for each request.
 
 error_handler
+```rst
+callable, optional
+```
+
 : A function to handle request errors. Should accept (response, exception) and return a value or raise.
+  Called with each response: returning that same response object (or None) goes
+  on to `egress`, and any other value is returned as the call’s result.
 
 timeout
+```rst
+int, optional
+```
+
 : Request timeout in seconds.
 
 egress
+```rst
+callable, optional
+```
+
 : A function to process the response before returning. If None, JSON will be attempted first,
   then text, then binary content.
 
 custom_headers
+```rst
+dict, optional
+```
+
 : Custom headers to include in all requests.
 
 name
+```rst
+str, optional
+```
+
 : The name of the generated function. If None, a default name will be generated based on the route.
 
 ### Returns
@@ -153,16 +219,24 @@ name
 >>> get_items = route_to_func(spec, 'https://api.example.com')
 ```
 
-### ho.base.routes_to_funcs(spec_or_routes, base_url, , name_as_key=False, \*\*route_to_func_kwargs)
+### ho.base.routes_to_funcs(spec_or_routes, base_url, `*`, name_as_key=False, \*\*route_to_func_kwargs)
 
 Convert all routes in an OpenAPI specification to Python functions.
 
 ### Parameters
 
 base_url
+```rst
+str
+```
+
 : The base URL of the web service.
 
 name_as_key
+```rst
+bool, optional
+```
+
 : If True, use the function name as the key in the returned dictionary.
   If False, use a tuple of (method, endpoint) as the key.
 
@@ -188,29 +262,57 @@ Update an OpenAPI spec with provided parameters for a specific path and method.
 ### Parameters
 
 path
+```rst
+str
+```
+
 : The endpoint path.
 
 method
+```rst
+str
+```
+
 : The HTTP method.
 
 description
+```rst
+str, optional
+```
+
 : New description to set.
 
 param_types
+```rst
+dict, optional
+```
+
 : Parameter types to update.
 
 param_descriptions
+```rst
+dict, optional
+```
+
 : Parameter descriptions to update.
 
 param_defaults
+```rst
+dict, optional
+```
+
 : Parameter defaults to update.
 
 response_schema
+```rst
+dict, optional
+```
+
 : Response schema to update.
 
 ### Returns
 
-### ho.base.url_template_to_func(url_template, , method='get', description='', param_types=None, param_descriptions=None, param_defaults=None, response_schema=None, openapi_template=None, session=None, error_handler=None, timeout=30, egress=None, custom_headers=None)
+### ho.base.url_template_to_func(url_template, `*`, method='get', description='', param_types=None, param_descriptions=None, param_defaults=None, response_schema=None, openapi_template=None, session=None, error_handler=None, timeout=30, egress=None, custom_headers=None)
 
 Convert a URL template directly to a Python function.
 
@@ -223,39 +325,89 @@ Convert a URL template directly to a Python function.
 > - “[https://www.google.com/search](https://www.google.com/search)?q={search_term}”
 
 method
+```rst
+str, optional
+```
+
 : HTTP method for the endpoint (default: “get”)
 
 description
+```rst
+str, optional
+```
+
 : Description of the endpoint
 
 param_types
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their types (string, integer, etc.)
 
 param_descriptions
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their descriptions
 
 param_defaults
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their default values
 
 response_schema
+```rst
+dict, optional
+```
+
 : Schema for the response
 
 openapi_template
+```rst
+dict, optional
+```
+
 : Custom OpenAPI template instead of using the minimal default
 
 session
+```rst
+requests.Session, optional
+```
+
 : A session object to use for requests
 
 error_handler
-: A function to handle request errors
+```rst
+callable, optional
+```
+
+: A function to handle request errors, taking (response, exception=None).
+  Returning that same response object (or None) goes on to `egress`, and any
+  other value is returned as the call’s result.
 
 timeout
+```rst
+int, optional
+```
+
 : Request timeout in seconds
 
 egress
+```rst
+callable, optional
+```
+
 : A function to process the response before returning
 
 custom_headers
+```rst
+dict, optional
+```
+
 : Custom headers to include in all requests
 
 ### Returns
@@ -316,7 +468,7 @@ custom_headers
 >>> # seafood_meals = search_meals(category="Seafood")  # No area specified
 ```
 
-### ho.base.url_template_to_openapi(url_template, , method='get', description='', param_types=None, param_descriptions=None, param_defaults=None, response_schema=None, openapi_template=None)
+### ho.base.url_template_to_openapi(url_template, `*`, method='get', description='', param_types=None, param_descriptions=None, param_defaults=None, response_schema=None, openapi_template=None)
 
 Convert a URL template with placeholders to an OpenAPI specification.
 
@@ -326,24 +478,52 @@ Convert a URL template with placeholders to an OpenAPI specification.
 > - With default: {param_name:default_value}
 
 method
+```rst
+str, optional
+```
+
 : HTTP method for the endpoint (default: “get”)
 
 description
+```rst
+str, optional
+```
+
 : Description of the endpoint
 
 param_types
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their types
 
 param_descriptions
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their descriptions
 
 param_defaults
+```rst
+dict, optional
+```
+
 : Dictionary mapping parameter names to their default values
 
 response_schema
+```rst
+dict, optional
+```
+
 : Schema for the response
 
 openapi_template
+```rst
+dict, optional
+```
+
 : Custom OpenAPI template to use instead of the default minimal one
 
 ### Returns

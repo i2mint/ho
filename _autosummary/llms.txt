@@ -2,7 +2,6 @@
 
 > Http Objects - Tools to make python interfaces to http services
 
-
 ## Pages in this subsection
 
 - [ho](ho.html.md): Tools to make python interface objects for http services

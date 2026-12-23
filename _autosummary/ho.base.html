@@ -289,7 +289,9 @@ If None, default_route_maker is used.</p>
 </dd>
 <dt>session<span class="classifier">requests.Session, optional</span></dt><dd><p>A session object to use for requests. If None, a new session will be created for each request.</p>
 </dd>
-<dt>error_handler<span class="classifier">callable, optional</span></dt><dd><p>A function to handle request errors. Should accept (response, exception) and return a value or raise.</p>
+<dt>error_handler<span class="classifier">callable, optional</span></dt><dd><p>A function to handle request errors. Should accept (response, exception) and return a value or raise.
+Called with each response: returning that same response object (or None) goes
+on to <code class="docutils literal notranslate"><span class="pre">egress</span></code>, and any other value is returned as the call’s result.</p>
 </dd>
 <dt>timeout<span class="classifier">int, optional</span></dt><dd><p>Request timeout in seconds.</p>
 </dd>
@@ -406,7 +408,9 @@ Examples:</p></li>
 </dd>
 <dt>session<span class="classifier">requests.Session, optional</span></dt><dd><p>A session object to use for requests</p>
 </dd>
-<dt>error_handler<span class="classifier">callable, optional</span></dt><dd><p>A function to handle request errors</p>
+<dt>error_handler<span class="classifier">callable, optional</span></dt><dd><p>A function to handle request errors, taking (response, exception=None).
+Returning that same response object (or None) goes on to <code class="docutils literal notranslate"><span class="pre">egress</span></code>, and any
+other value is returned as the call’s result.</p>
 </dd>
 <dt>timeout<span class="classifier">int, optional</span></dt><dd><p>Request timeout in seconds</p>
 </dd>

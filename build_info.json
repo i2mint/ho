@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T19:19:08Z",
+  "built_at": "2026-12-23T15:40:47Z",
   "package": {
     "name": "ho",
     "version": "0.0.18",
@@ -9,28 +9,28 @@
   },
   "git": {
     "available": true,
-    "commit": "dc68dca5f055e3a0d5151dd4ca68ca670b63c5c5",
-    "short_commit": "dc68dca",
+    "commit": "41488ea0b1e0ddb4a20f3a4c71aab25b61c9924a",
+    "short_commit": "41488ea",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/ho",
-    "commit_url": "https://github.com/i2mint/ho/commit/dc68dca5f055e3a0d5151dd4ca68ca670b63c5c5",
+    "commit_url": "https://github.com/i2mint/ho/commit/41488ea0b1e0ddb4a20f3a4c71aab25b61c9924a",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/ho",
-    "sha": "dc68dca5f055e3a0d5151dd4ca68ca670b63c5c5",
+    "sha": "41488ea0b1e0ddb4a20f3a4c71aab25b61c9924a",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45059961593",
-    "run_url": "https://github.com/i2mint/ho/actions/runs/45059961593",
+    "run_id": "51371414884",
+    "run_url": "https://github.com/i2mint/ho/actions/runs/51371414884",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.28",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.18",
-    "relation": "same",
+    "latest": "0.0.19",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/ho && cd ho\ngit checkout dc68dca5f055e3a0d5151dd4ca68ca670b63c5c5\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/ho && cd ho\ngit checkout 41488ea0b1e0ddb4a20f3a4c71aab25b61c9924a\npip install \"epythet==0.2.28\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.0.18) is behind the latest release on PyPI (0.0.19): `pip install ho` gives newer code than these docs describe."
+    ]
   }
 }

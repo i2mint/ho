@@ -2,16 +2,15 @@
 
 > Http Objects - Tools to make python interfaces to http services
 
-
 ## Pages
 
 - [ho](index.html.md): Http Objects - Tools to make python interfaces to http services.
-- [API reference](api.html.md): | &#96;ho&#96;   | Tools to make python interface objects for http services   |
+- [API reference](api.html.md): | ho | Tools to make python interface objects for http services |
 - [ho](_autosummary/ho.html.md): Tools to make python interface objects for http services
 - [ho.base](_autosummary/ho.base.html.md): HO base objects
 - [ho.util](_autosummary/ho.util.html.md): Utils for HO
-- [For AI agents](ai-agents.html.md): &#96;ho&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-11-22 19:19 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [For AI agents](ai-agents.html.md): ho ships artifacts for coding agents alongside its code. This page lists
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 15:40 UTC from commit 41488ea on branch master, for ho 0....
 
 ## Optional
 
